@@ -647,7 +647,9 @@ function renderSetup(){
     <g transform="rotate(-28 200 150)"><rect x="120" y="70" width="190" height="70" rx="18" fill="url(#hg)"/><rect x="120" y="70" width="190" height="16" rx="8" fill="#fff4"/><rect x="205" y="138" width="22" height="170" rx="8" fill="#7a3b1f"/></g>
     <ellipse cx="250" cy="275" rx="120" ry="16" fill="#0006"/></svg>
     <h1>IPL Auction Room</h1>
-    <p>Eight franchises, one auctioneer and a lot of money. Play solo against seven computer owners, or bring friends: with two humans it's 1 v 1 v 6 computers. The pool is IPL players from 2008 onward, trimmed to fit your squad size.</p>
+    <p>Eight franchises, one auctioneer and a lot of money. Anyone with this link can play: jump straight in against seven computer owners, or host your own game and send the invite to friends.</p>
+    <div class="row" style="margin-top:18px;position:relative"><button class="primary" id="solo">Play solo now · you v 7 computers</button><button id="goonl" style="background:transparent;color:#f6ece0;border-color:#6b2f42">Play online with friends</button></div>
+    <p class="small" style="color:#e3c9cf;position:relative">Solo uses the team and rules set below (CSK by default). Change them first if you like.</p>
   </div></header>
   <main class="band"><div class="wrap grid2">
     <section class="card" id="onl" style="grid-column:1/-1"></section>
@@ -698,6 +700,8 @@ function renderSetup(){
     extra=extra.concat(added);try{localStorage.setItem(KEY+'.extra',JSON.stringify(extra))}catch(e){}readSeats();readOpts();renderSetup();const m=document.getElementById('impm');if(m)m.textContent=added.length+' players added.'};
   if($('impc'))$('impc').onclick=()=>{extra=[];try{localStorage.removeItem(KEY+'.extra')}catch(e){}readSeats();readOpts();renderSetup()};
   $('go').onclick=()=>{readSeats();readOpts();initAudio();NET.mode='local';startAuction()};
+  $('solo').onclick=()=>{readSeats();readOpts();setup.humans=1;setup.seats=[setup.seats[0]];initAudio();NET.mode='local';startAuction()};
+  $('goonl').onclick=()=>{const o=document.getElementById('onl');if(o)o.scrollIntoView({behavior:'smooth'})};
   renderOnline();
   if($('resume'))$('resume').onclick=()=>{initAudio();NET.mode='local';S=saved;S.paused=false;if(!S.lot||S.lot.done)nextLot();else{S.lot.deadline=Date.now()+S.timer*1000;renderAuction();announceLot()}};
 }
